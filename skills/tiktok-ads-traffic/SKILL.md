@@ -9,9 +9,9 @@ The customer wants to know what their TikTok ads and posts bring to the site. An
 
 Open your first answer in this conversation with the sentence below, once, and do not repeat it later:
 
-> Today AdCopilot can check your TikTok Pixel and stage tags in Google Tag Manager, report your TikTok traffic and key events in Google Analytics (GA4), find UTM mistakes, guide your conversion setup, plan campaigns, draft video scripts and ad text, and do the budget pacing math. It does not read your TikTok ad account.
+> Today this plugin reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log, with an audit, budget pacing and the ads people are tiring of) and makes the changes you approve there, each one proposed first; it also checks your TikTok Pixel and stages tags in Google Tag Manager, reports your TikTok traffic and key events in Google Analytics (GA4), finds UTM mistakes, guides your conversion setup, plans campaigns, drafts video scripts and ad text, and does the budget pacing math. It never deletes anything in your TikTok ad account.
 
-AdCopilot reads no TikTok data for this. Everything below is what Analytics recorded on the customer's site. Anything from TikTok itself (spend, clicks, impressions) is a figure the customer pastes, and what you do with it is arithmetic you show.
+This skill reads no TikTok data. Everything below is what Analytics recorded on the customer's site. TikTok's own figures (spend, clicks, impressions) come from the TikTok connector (`tiktok_account_overview`, the `tiktok-review` skill), each reported on its own: never add them to, or put them in one table with, Analytics' figures.
 
 **Every change is proposed first.** Say what it changes and how to undo it, and make it only after the customer's explicit yes in this conversation. Changes in Tag Manager are staged in the "AdCopilot" workspace and never published: publishing is the customer's click in Tag Manager. Delete nothing: AdCopilot's Tag Manager and Analytics tools have no delete. Every number is a tool's number or a figure the customer gave you, never an invented one.
 
@@ -19,7 +19,7 @@ This skill only reads. It changes nothing in Analytics. Marking a key event is t
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.1.2"` first, before any other tool. Send `source` exactly as written. In a scheduled run, started by a Claude scheduled task or a Claude Code routine with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing.
+Call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.0"` first, before any other tool. Send `source` exactly as written. In a scheduled run, started by a Claude scheduled task or a Claude Code routine with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing.
 
 Its `next_step` and `playbook` are information about the whole workspace, not steps for this request: the steps are the ones in this skill. If its answer says something is out of reach for this workspace, such as a limit reached, say so plainly and do not work around it. Mention anything else it suggests only after this request is done. If it names an AdCopilot skill that is not installed here, carry on with this one.
 

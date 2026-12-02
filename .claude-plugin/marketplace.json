@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-tiktok-ads-plugin",
-  "description": "AdCopilot for TikTok Ads: TikTok Pixel checks in Google Tag Manager, TikTok traffic in Google Analytics (GA4), campaign plans, video script and ad text drafts, and budget pacing math.",
+  "description": "AdCopilot for TikTok Ads: your TikTok ad accounts read and reviewed, changes made on your yes, TikTok Pixel checks in Google Tag Manager, TikTok traffic in Google Analytics (GA4), campaign plans, video script and ad text drafts, and budget pacing.",
   "owner": {
     "name": "Atromx Intelligence",
     "url": "https://adcopilot.cloud"
@@ -9,7 +9,7 @@
     {
       "name": "adcopilot-tiktok-ads",
       "source": "./",
-      "description": "TikTok Ads help in your AI client, through AdCopilot: Pixel checks in Google Tag Manager, TikTok traffic in GA4, UTM hygiene, plans, scripts and budget math. It does not read your TikTok ad account.",
+      "description": "TikTok Ads help in your AI client, through AdCopilot: your TikTok ad accounts read, audited and paced, changes made only on your yes (never a delete), Pixel checks in Google Tag Manager, TikTok traffic in GA4, UTM hygiene, plans and scripts.",
       "category": "Marketing"
     }
   ]
