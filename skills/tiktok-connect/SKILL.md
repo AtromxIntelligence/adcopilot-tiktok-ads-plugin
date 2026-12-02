@@ -44,11 +44,12 @@ rewrite, shorten or add to a link or a sentence it gives you.
   `reconnect_reason` or `permissions_line`, and `connect_url`, exactly as sent.
 - `switch_on_accounts`: connected, with no ad account switched on. The workspace
   owner switches them on in AdCopilot; give `accounts_url` when it is sent.
-- When `plan_includes` is false: give `plan_line` exactly as sent and say nothing
-  else about plans.
+- `upgrade_plan`, or whenever `plan_includes` is false: give `plan_line` exactly as
+  sent and say nothing else about plans.
+- `suspended`: give `suspended_line` exactly as sent, and nothing else.
 - `not_available`: say TikTok Ads is not available for this workspace on this
-  connector. When the answer carries `ai_hold_line` or `suspended_line`, give it
-  exactly as sent instead.
+  connector. When the answer carries `ai_hold_line`, give it exactly as sent
+  instead.
 - `ready`: name the switched-on ad accounts from `accounts` (name, currency, time
   zone) and offer the `review` command.
 

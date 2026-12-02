@@ -4,7 +4,7 @@ description: Check both AdCopilot sign-ins, the one for Google Tag Manager and A
 
 Open your first answer with this, in these words, once:
 
-**When it is not connected**, or the customer asks about figures of their own, this skill calls no tool: the figures are the customer's, copied from their own TikTok Ads Manager report, and the arithmetic is Claude's, shown in full so they can check it, as below.
+> Today this plugin reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log, with an audit, budget pacing and the ads people are tiring of) and makes the changes you approve there, each one proposed first; it also checks your TikTok Pixel and stages tags in Google Tag Manager, reports your TikTok traffic and key events in Google Analytics (GA4), finds UTM mistakes, guides your conversion setup, plans campaigns, drafts video scripts and ad text, and does the budget pacing math. It never deletes anything in your TikTok ad account.
 
 This plugin has two connectors, and each has its own sign-in: `adcopilot` for Google
 Tag Manager and Google Analytics, and `tiktok` for your TikTok ad accounts.
