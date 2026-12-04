@@ -40,7 +40,7 @@ If Google Analytics is not connected, say what connecting it unlocks, in the ser
 - Where the TikTok traffic sits: Paid Social, Organic Social, Paid Shopping, Paid Other, Referral, Direct or Unassigned.
 - The top campaigns, and how much sits under a campaign of `(not set)`.
 - One plain line on why the two reports disagree. Analytics counts the sessions it recorded, by that session's source. TikTok Ads Manager counts clicks and conversions by its own attribution settings. The two will not match, and neither is wrong. Never "reconcile" them by adjusting a figure.
-- If the customer pastes TikTok spend or clicks, show the arithmetic against the Analytics sessions or key events (cost per session, cost per key event), and say that clicks are not sessions.
+- If the customer types in TikTok spend or clicks from their own Ads Manager report, show the arithmetic against the Analytics sessions or key events (cost per session, cost per key event) and say that clicks are not sessions; never use figures the TikTok connector returned in this conversation for it.
 
 ## UTM hygiene
 

@@ -28,7 +28,7 @@ Add the plugin, then sign in to the connector it brings with it. The second step
 1. Open **Customize**, then **Plugins**, search for AdCopilot for TikTok Ads, and click **Add**.
 2. Open the plugin's **Connectors** tab, click **Connect** beside `adcopilot`, and sign in. Then click **Connect** beside `tiktok`, and sign in.
 
-There is nothing to add by hand: the plugin registers the connector for you.
+There is nothing to add by hand: the plugin registers both connectors for you.
 
 ### Claude Code
 
@@ -46,13 +46,13 @@ Signing in links your AdCopilot workspace, so you need an AdCopilot account. You
 
 ## Already use another AdCopilot plugin?
 
-There is one connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address, so your AI client treats them as one connector. In Claude Code, `/mcp` shows the connector once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once.
+The `adcopilot` connector is one connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address for it, so your AI client treats them as one connector. In Claude Code, `/mcp` shows it once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once. The `tiktok` connector belongs to this plugin and has its own sign-in.
 
 ## What you get
 
 Four commands, which you type:
 
-- `/adcopilot-tiktok-ads:setup` checks both connectors are connected and signed in, says what works today, and says what each connected Google product unlocks.
+- `/adcopilot-tiktok-ads:setup` checks both connectors are connected and signed in, says what works today, and says what each Google product not yet connected would unlock.
 - `/adcopilot-tiktok-ads:review` reviews your TikTok ad accounts.
 - `/adcopilot-tiktok-ads:check` looks at the Pixel in Tag Manager and the TikTok traffic in Analytics together, then says what to fix first.
 - `/adcopilot-tiktok-ads:plan` plans a campaign and drafts the creative.
@@ -101,7 +101,7 @@ After you sign in, ask in your own words. For example:
 
 ## Version
 
-**0.2.0 (2026-12-03, written against AdCopilot v2.46.52)** The TikTok connector beside `adcopilot`: the second server `tiktok` at `https://mcp.adcopilot.cloud/tiktok/mcp` and its 25 tools (18 reads, among them a proposal read that changes nothing, and 7 change tools, each made only on your yes, never a delete, every create switched off). New: the `tiktok-connect`, `tiktok-review` and `tiktok-changes` skills and the `review` command; `setup` covers both sign-ins; the budget skill reads pacing from TikTok when the ad account is connected.
+**0.2.0 (2026-12-04, written against AdCopilot v2.46.52, TikTok live since 2026-12-03)** The TikTok connector beside `adcopilot`: the second server `tiktok` at `https://mcp.adcopilot.cloud/tiktok/mcp` and its 25 tools (18 reads, among them a proposal read that changes nothing, and 7 change tools, each made only on your yes, never a delete, every create switched off). New: the `tiktok-connect`, `tiktok-review` and `tiktok-changes` skills and the `review` command; `setup` covers both sign-ins; the budget skill reads pacing from TikTok when the ad account is connected.
 
 **0.1.2 (2026-11-05)** The plugin folder holds only the files Claude loads. `/adcopilot-tiktok-ads:setup` spots a connector added by hand.
 

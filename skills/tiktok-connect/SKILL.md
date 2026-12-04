@@ -53,8 +53,8 @@ rewrite, shorten or add to a link or a sentence it gives you.
 - `ready`: name the switched-on ad accounts from `accounts` (name, currency, time
   zone) and offer the `review` command.
 
-If the answer carries `sample_data`, pass that line on exactly as sent: the ad
-account is sample data and nothing is sent to TikTok.
+If the answer carries `changes_line`, give it exactly as sent: the reads still work,
+and the change tools need what it says.
 
 ## The ad accounts
 

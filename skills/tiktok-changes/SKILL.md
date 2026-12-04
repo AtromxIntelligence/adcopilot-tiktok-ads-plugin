@@ -17,8 +17,9 @@ change and changes nothing.
 Call `tiktok_setup_status` first, with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.0"`,
 unless you already called it in this conversation. Its `next_step` is information
 about the connection: unless it is `ready`, make no change, and say what the
-`tiktok-connect` skill says for that value. If a change tool is not among your tools,
-say the change is not available on this connection yet and make it in no other way.
+`tiktok-connect` skill says for that value. If a change tool is not among your tools
+and `tiktok_setup_status` carries `changes_line`, give that line exactly as sent;
+otherwise say the change is not available on this connection yet. Make it in no other way.
 Read what the change needs first (`tiktok_list_campaigns`, `tiktok_list_ad_groups` or
 `tiktok_list_ads`), so the proposal names the real object and its current value.
 
@@ -44,8 +45,10 @@ show it and call again with `confirm_amount` only after they confirm it.
 
 - A yes to one change is not a yes to the next. Never change anything in a scheduled run.
 - Never delete anything: switch it off instead. AdCopilot refuses any value that deletes.
-- `tiktok_create_campaign`, `tiktok_create_ad_group` and `tiktok_create_ad` create each one switched off; the customer switches it on in TikTok Ads Manager. Never say AdCopilot can switch on something it created, and never try. New ads use a video or images already in the ad account.
+- `tiktok_create_campaign`, `tiktok_create_ad_group` and `tiktok_create_ad` create each one switched off; the customer switches it on in TikTok Ads Manager. Never say AdCopilot can switch on something it created, and never try.
+- New campaigns have the objective Reach, Traffic, Video views or Engagement. Any other campaign, such as Sales, App promotion or Lead generation, is made in TikTok Ads Manager.
+- A new ad uses a video or images already in the ad account's TikTok library: a `video_id` that `tiktok_list_ads` shows for an existing ad, or ids the customer gives. It shows the identity (the name and picture) of an existing ad, by default one in the same ad group, else one in the account; when the account has more than one identity, ask which ad's identity to use and pass that ad's id as `identity_ad_id`.
 - `tiktok_update_budget` changes one campaign's or ad group's budget; `tiktok_update_bid` one ad group's bid; `tiktok_update_settings` a campaign's or ad group's name, or an ad group's start or end date (a later end can add days of spend: the proposal says how much).
+- Before each yes, say how to undo the change: a pause by a resume (in TikTok Ads Manager, for something AdCopilot created), a resume by a pause, a budget, a bid, a name or a date by changing it back (a start date only before the ad group starts), and a new campaign, ad group or ad by leaving it switched off, or by the customer removing it in TikTok Ads Manager, since AdCopilot deletes nothing.
 - A refused answer changed nothing: relay its words. Never say a change was made unless its tool's answer says so.
-- In AdCopilot's review workspace the ad account is sample data: a change answers `simulated`, and nothing was sent to TikTok. Say exactly that.
 - Report a change's answer on its own, and pass on its `ai_notice`.

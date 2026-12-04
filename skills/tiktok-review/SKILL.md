@@ -18,15 +18,16 @@ unless you already called it in this conversation. Its `next_step` is informatio
 about the connection: unless it is `ready`, read nothing, and say what the
 `tiktok-connect` skill says for that value.
 With exactly one ad account switched on, every read below picks it by itself: leave
-`account_id` out and do not ask. With more than one, ask which, by name. If an answer
-carries `sample_data`, pass that line on exactly as sent.
+`account_id` out and do not ask. With more than one, ask which, by name.
 
 ## Dates
 
 Dates are `YYYY-MM-DD` in the ad account's own time zone. Leaving out both dates
-means the 7 whole days before the account's today; a start alone covers the 7 days
-from it, an end alone the 7 days up to it. Say the dates you read and that TikTok can
-still change the last days' figures (the answer's `data_note`).
+means the 7 whole days before the account's today for results, a comparison, a trend
+and a breakdown; the audit reads the last 30 whole days, the fatigue check the last 14,
+the change log the last 7 days up to today, and pacing this month. Say the dates the
+answer names and that TikTok can still change the last days' figures (the answer's
+`data_note`).
 
 ## What to read
 
@@ -53,14 +54,16 @@ still change the last days' figures (the answer's `data_note`).
 - **Ads people are tiring of.** `tiktok_creative_fatigue`: each ad's frequency and
   click rate in the second half of a range against the first, with a verdict.
 - **Budget pacing.** `tiktok_budget_pacing`: the `tiktok-ads-budget` skill.
-- **Pixels and audiences.** `tiktok_pixel_health` (setup, events, active or not) and
+- **Pixels and audiences.** `tiktok_pixel_health` (setup, events, and TikTok's own
+  status for a pixel when TikTok gives one; never when it last fired) and
   `tiktok_list_audiences` (kind, size, valid or expiring; never who is in one).
 - **What changed.** `tiktok_change_history`: TikTok's change log, at most 30 days at
   once, newest first: what changed, when and from which kind of source, never who.
 
 A long report or the change log is a task TikTok prepares. When an answer says it is
 pending, with a `report_token` and `retry_after_s`, wait that long, then call
-`tiktok_report_result` with that `report_token`. Never invent its figures meanwhile.
+`tiktok_report_result` with that `report_token` exactly as given and the same
+`account_id`. A finished token works once. Never invent its figures meanwhile.
 
 ## How to report
 

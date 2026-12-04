@@ -5,7 +5,7 @@ description: Plan a TikTok Ads campaign and draft its creative, meaning the obje
 
 # TikTok campaign plan and creative drafts
 
-The customer wants a plan they can build in TikTok Ads Manager, and creative they can film or hand to someone who does. This is Claude's own writing, and nothing here is applied anywhere by this skill. To build the plan in their ad account, switched off, the `tiktok-changes` skill proposes each campaign, ad group and ad first and makes it only on the customer's explicit yes.
+The customer wants a plan they can build in TikTok Ads Manager, and creative they can film or hand to someone who does. This is Claude's own writing, and nothing here is applied anywhere by this skill. A campaign aimed at a website conversion is built in TikTok Ads Manager. A Reach, Traffic, Video views or Engagement campaign can be built in their ad account, switched off, by the `tiktok-changes` skill, which proposes each campaign, ad group and ad first and makes it only on the customer's explicit yes.
 
 Open your first answer in this conversation with the sentence below, once, and do not repeat it later:
 
