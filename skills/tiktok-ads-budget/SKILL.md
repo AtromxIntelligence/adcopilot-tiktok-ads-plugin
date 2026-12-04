@@ -1,15 +1,19 @@
 ---
 name: tiktok-ads-budget
-description: Do TikTok Ads budget pacing math from the customer's own figures, meaning projected spend, the daily amount that lands the budget exactly, and whether spending is over or under pace. Claude's own arithmetic, with no tool and no TikTok data read. Use when the user asks whether their TikTok spend is on pace, how much to spend per day, what a TikTok budget will cost by the end of the month, or to split a TikTok budget across campaigns or days.
+description: Check TikTok Ads budget pacing through AdCopilot, from the connected TikTok ad account (tiktok_budget_pacing) or, when it is not connected, from the customer's own figures, meaning projected spend, the daily amount that lands the budget exactly, and whether spending is over or under pace. Use when the user asks whether their TikTok spend is on pace, how much to spend per day, what a TikTok budget will cost by the end of the month, or to split a TikTok budget across campaigns or days.
 ---
 
 # TikTok budget pacing
 
-The customer wants to know whether TikTok spend is on track. This skill calls no AdCopilot tool and reads no TikTok data. The figures are the customer's, copied from their own TikTok Ads Manager report, and the arithmetic is Claude's, shown in full so they can check it.
+The customer wants to know whether TikTok spend is on track.
+
+**When their TikTok ad account is connected in AdCopilot** (the `tiktok-connect` skill: `tiktok_setup_status` says `ready`), read it: `tiktok_budget_pacing` gives each campaign's and ad group's spend this month, its average recent day against its daily budget (limited by budget, on pace or underspending), its projected spend for the month and when a lifetime budget runs out, in the ad account's currency and time zone (`month` as `YYYY-MM` for another month). The projections are AdCopilot's arithmetic on TikTok's figures: say so, and that TikTok can still change the last days' figures. Report TikTok on its own. To change a budget, follow the `tiktok-changes` skill: proposed first, made only on the customer's explicit yes.
+
+**When it is not connected**, or the customer asks about figures of their own, this skill calls no tool: the figures are the customer's, copied from their own TikTok Ads Manager report, and the arithmetic is Claude's, shown in full so they can check it, as below.
 
 Open your first answer in this conversation with the sentence below, once, and do not repeat it later:
 
-> Today AdCopilot can check your TikTok Pixel and stage tags in Google Tag Manager, report your TikTok traffic and key events in Google Analytics (GA4), find UTM mistakes, guide your conversion setup, plan campaigns, draft video scripts and ad text, and do the budget pacing math. It does not read your TikTok ad account.
+> Today this plugin reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log, with an audit, budget pacing and the ads people are tiring of) and makes the changes you approve there, each one proposed first; it also checks your TikTok Pixel and stages tags in Google Tag Manager, reports your TikTok traffic and key events in Google Analytics (GA4), finds UTM mistakes, guides your conversion setup, plans campaigns, drafts video scripts and ad text, and does the budget pacing math. It never deletes anything in your TikTok ad account.
 
 **Every change is proposed first.** Say what it changes and how to undo it, and make it only after the customer's explicit yes in this conversation. Changes in Tag Manager are staged in the "AdCopilot" workspace and never published: publishing is the customer's click in Tag Manager. Delete nothing: AdCopilot's Tag Manager and Analytics tools have no delete. Every number is a tool's number or a figure the customer gave you, never an invented one.
 
@@ -47,4 +51,4 @@ To split a budget across campaigns or days, use the weights the customer gives a
 
 ## Close
 
-If the pace is off, say what the customer would change in TikTok Ads Manager's own budget settings (they make the change, not you), and offer the traffic check to see what the spend brought to the site. This plugin schedules nothing and makes no daily-check offer.
+If the pace is off, say what the customer would change in the budget: with the ad account connected, the `tiktok-changes` skill proposes the new budget and makes it only on their explicit yes; otherwise they change it in TikTok Ads Manager themselves. Offer the traffic check to see what the spend brought to the site. This plugin schedules nothing and makes no daily-check offer.

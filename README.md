@@ -1,20 +1,23 @@
 # AdCopilot for TikTok Ads
 
-TikTok Ads help in your AI client, through AdCopilot. Today it checks your TikTok Pixel in Google Tag Manager, reports your TikTok traffic and conversions in Google Analytics (GA4), finds UTM mistakes, guides conversion setup, plans campaigns, drafts video ad scripts and ad text, and does the budget pacing math. It does not read your TikTok ad account. Every change is proposed first and made only on your yes.
+TikTok Ads help in your AI client, through AdCopilot. Today it reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log), audits them, checks budget pacing and the ads people are tiring of, and makes the changes you approve there. It also checks your TikTok Pixel in Google Tag Manager, reports your TikTok traffic and conversions in Google Analytics (GA4), finds UTM mistakes, guides conversion setup, plans campaigns, drafts video ad scripts and ad text, and does the budget pacing math. Every change is proposed first and made only on your yes, and it never deletes anything.
 
 Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or endorsed by TikTok. TikTok and TikTok Ads are trademarks of their owner. This plugin is not related to other products named AdCopilot.
 
-The plugin is MIT licensed. The AdCopilot connector it brings is a hosted service, so you need an AdCopilot account to use it.
+The plugin is MIT licensed. The two AdCopilot connectors it brings are hosted services, so you need an AdCopilot account to use them: `adcopilot` (`https://mcp.adcopilot.cloud/mcp`) for Google Tag Manager and Analytics, and `tiktok` (`https://mcp.adcopilot.cloud/tiktok/mcp`) for your TikTok ad accounts.
 
 ## What it does today
 
+- **Reads your TikTok ad accounts.** Results for the dates you name, in total and by day (`tiktok_account_overview`), each ad's results with video plays (`tiktok_ad_performance`), two periods side by side (`tiktok_compare_periods`), results over time (`tiktok_trend`) and by placement, device, country or language (`tiktok_breakdown`); campaigns, ad groups and ads (`tiktok_list_campaigns`, `tiktok_list_ad_groups`, `tiktok_list_ads`); pixels (`tiktok_pixel_health`), custom audiences (`tiktok_list_audiences`) and TikTok's change log (`tiktok_change_history`, finished by `tiktok_report_result` when TikTok is still preparing it). It starts at `tiktok_setup_status` and lists your ad accounts with `tiktok_list_advertisers`.
+- **Reviews them.** An audit with a score (`tiktok_account_audit`), budget pacing (`tiktok_budget_pacing`) and the ads people are tiring of (`tiktok_creative_fatigue`).
+- **Makes the changes you approve.** Each change is shown first (`tiktok_propose_change`) and made only on your yes: pause or resume (`tiktok_set_status`), budgets (`tiktok_update_budget`), bids (`tiktok_update_bid`), names and dates (`tiktok_update_settings`), and new campaigns, ad groups and ads (`tiktok_create_campaign`, `tiktok_create_ad_group`, `tiktok_create_ad`), created switched off: you switch them on in TikTok Ads Manager.
 - **Checks your TikTok Pixel in Google Tag Manager.** It reads your containers, workspaces, tags, triggers and saved versions (`gtm_list_accounts`, `gtm_list_containers`, `gtm_list_workspaces`, `gtm_list_tags`, `gtm_list_triggers`, `gtm_list_version_headers`) and says whether a TikTok Pixel tag exists, what fires it, whether it is a draft, and which events are tagged.
 - **Stages tags for you, and never publishes them.** If you paste your base code, it proposes a Custom HTML tag and a thank-you-page trigger (`gtm_create_tag`, `gtm_create_trigger`, and, if the page-path variable is off, `gtm_list_built_in_variables` and `gtm_enable_built_in_variable`). They land in a Tag Manager workspace named "AdCopilot", and publishing is your click.
 - **Reports TikTok traffic and conversions in Google Analytics (GA4).** Sessions, engaged sessions, key events and revenue by source, medium and campaign, with Paid Social against Organic Social (`ga4_list_account_summaries`, `ga4_get_metadata`, `ga4_run_report`, `ga4_list_conversion_events`). It calls out UTM mistakes and writes a UTM link set for each campaign.
 - **Guides conversion setup**, from naming the one action that counts to testing it with TikTok's own tools.
-- **Plans, drafts and does the arithmetic itself.** Campaign plans, vertical video scripts with a hook, shot lists, on-screen text, ad text and call-to-action variants, and budget pacing math. Claude writes these. AdCopilot reads no TikTok data for them, and the budget skill uses no tool at all.
+- **Plans, drafts and does the arithmetic itself.** Campaign plans, vertical video scripts with a hook, shot lists, on-screen text, ad text and call-to-action variants, and budget pacing math. Claude writes these. With your ad account connected, the budget skill reads its pacing from TikTok instead.
 
-**Not read:** your TikTok ad account. It does not read your TikTok ad account, and nothing here changes one.
+**Never:** a delete in your TikTok ad account, a change without your yes, or who saw, clicked or commented on your ads.
 
 ## Install
 
@@ -23,9 +26,9 @@ Add the plugin, then sign in to the connector it brings with it. The second step
 ### claude.ai, Cowork and the desktop app
 
 1. Open **Customize**, then **Plugins**, search for AdCopilot for TikTok Ads, and click **Add**.
-2. Open the plugin's **Connectors** tab, click **Connect** beside `adcopilot`, and sign in.
+2. Open the plugin's **Connectors** tab, click **Connect** beside `adcopilot`, and sign in. Then click **Connect** beside `tiktok`, and sign in.
 
-There is nothing to add by hand: the plugin registers the connector for you.
+There is nothing to add by hand: the plugin registers both connectors for you.
 
 ### Claude Code
 
@@ -35,37 +38,41 @@ There is nothing to add by hand: the plugin registers the connector for you.
 /mcp
 ```
 
-The last step opens the connector list. Choose `adcopilot` and sign in. The plugin registers the connector at `https://mcp.adcopilot.cloud/mcp` for you.
+The last step opens the connector list. Choose `adcopilot` and sign in, then `plugin:adcopilot-tiktok-ads:tiktok` and sign in. The plugin registers both connectors for you.
 
 ### Then, on every surface
 
-Signing in links your AdCopilot workspace, so you need an AdCopilot account. Your Google products are connected once, inside AdCopilot at https://app.adcopilot.cloud, not in your AI client. A fresh sign-in can report nothing connected: that is the server answering correctly. Run `/adcopilot-tiktok-ads:setup` first to see what is connected.
+Signing in links your AdCopilot workspace, so you need an AdCopilot account. Your Google products and your TikTok login are connected once, inside AdCopilot at https://app.adcopilot.cloud, not in your AI client; TikTok's own authorization page asks which ad accounts AdCopilot may work with. A fresh sign-in can report nothing connected: that is the server answering correctly. Run `/adcopilot-tiktok-ads:setup` first to see what is connected.
 
 ## Already use another AdCopilot plugin?
 
-There is one connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address, so your AI client treats them as one connector. In Claude Code, `/mcp` shows the connector once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once.
+The `adcopilot` connector is one connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address for it, so your AI client treats them as one connector. In Claude Code, `/mcp` shows it once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once. The `tiktok` connector belongs to this plugin and has its own sign-in.
 
 ## What you get
 
-Three commands, which you type:
+Four commands, which you type:
 
-- `/adcopilot-tiktok-ads:setup` checks the connector is connected and signed in, says what works today, and says what each connected Google product unlocks.
+- `/adcopilot-tiktok-ads:setup` checks both connectors are connected and signed in, says what works today, and says what each Google product not yet connected would unlock.
+- `/adcopilot-tiktok-ads:review` reviews your TikTok ad accounts.
 - `/adcopilot-tiktok-ads:check` looks at the Pixel in Tag Manager and the TikTok traffic in Analytics together, then says what to fix first.
 - `/adcopilot-tiktok-ads:plan` plans a campaign and drafts the creative.
 
-Four skills, which Claude draws on when the conversation calls for them:
+Seven skills, which Claude draws on when the conversation calls for them:
 
+- **tiktok-connect** connects your TikTok login and checks the connection (`tiktok_setup_status`, `tiktok_list_advertisers`).
+- **tiktok-review** reads and reviews your TikTok ad accounts (the reads and reviews above).
+- **tiktok-changes** makes the changes you approve (`tiktok_propose_change` and the seven change tools above).
 - **tiktok-ads-tracking** reads Tag Manager (`get_org_context`, `gtm_list_accounts`, `gtm_list_containers`, `gtm_list_workspaces`, `gtm_list_tags`, `gtm_list_triggers`, `gtm_list_version_headers`) and, on your yes, stages tags (`gtm_create_trigger`, `gtm_create_tag`, `gtm_list_built_in_variables`, `gtm_enable_built_in_variable`).
 - **tiktok-ads-traffic** reads Analytics (`get_org_context`, `ga4_list_account_summaries`, `ga4_get_metadata`, `ga4_run_report`, `ga4_list_conversion_events`).
 - **tiktok-ads-plan** writes the plan and the creative. It reads only your saved business profile (`get_org_context`).
-- **tiktok-ads-budget** does the pacing arithmetic from your figures. It uses no tool.
+- **tiktok-ads-budget** reads budget pacing from your connected ad account (`tiktok_budget_pacing`), or does the arithmetic from your figures.
 
 ## What it will not do
 
 - Publish Tag Manager. Changes are staged in the "AdCopilot" workspace, and you publish.
-- Delete anything. The skills write only to Tag Manager, and AdCopilot's Tag Manager tools have no delete.
+- Delete anything, in Tag Manager or in TikTok. New campaigns, ad groups and ads are created switched off, and you switch them on.
 - Change anything without your yes. Every change is proposed first, with what it changes and how to undo it.
-- Read or change your TikTok ad account. That is the "Not read" line above.
+- Read or show who saw, clicked or commented on your ads, post to a TikTok profile, or upload new videos or images.
 - Ask for your TikTok password or sign-in details.
 - Quote benchmarks or promise results. Every number is a tool's number, one you gave it, or arithmetic on yours with the working shown.
 
@@ -75,7 +82,7 @@ The Pixel steps follow TikTok's published Tag Manager template and Google's Anal
 
 ## Data
 
-The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. Neither the plugin nor the connector contacts TikTok. Privacy policy: https://adcopilot.cloud/privacy. Terms: https://adcopilot.cloud/terms.
+The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. The TikTok connector at mcp.adcopilot.cloud/tiktok/mcp reads and, on your yes, changes the TikTok ad accounts you connected, through TikTok's API for Business with your TikTok authorization. Privacy policy: https://adcopilot.cloud/privacy. Terms: https://adcopilot.cloud/terms.
 
 ## Example prompts
 
@@ -83,7 +90,8 @@ After you sign in, ask in your own words. For example:
 
 - "Check whether my TikTok Pixel is installed in Google Tag Manager, and which events it tracks."
 - "How much TikTok traffic reached my site last month, and how many key events did it bring in Google Analytics?"
-- "Plan a TikTok campaign for my business, draft the video scripts, and check my budget pace if I give you the figures."
+- "How did my TikTok ads do last week, and which ads are people getting tired of?"
+- "Plan a TikTok campaign for my business, draft the video scripts, and check my budget pace."
 
 ## Support
 
@@ -92,6 +100,8 @@ After you sign in, ask in your own words. For example:
 - A security problem: email support@adcopilot.cloud.
 
 ## Version
+
+**0.2.0 (2026-12-04, written against AdCopilot v2.46.52, TikTok live since 2026-12-03)** The TikTok connector beside `adcopilot`: the second server `tiktok` at `https://mcp.adcopilot.cloud/tiktok/mcp` and its 25 tools (18 reads, among them a proposal read that changes nothing, and 7 change tools, each made only on your yes, never a delete, every create switched off). New: the `tiktok-connect`, `tiktok-review` and `tiktok-changes` skills and the `review` command; `setup` covers both sign-ins; the budget skill reads pacing from TikTok when the ad account is connected.
 
 **0.1.2 (2026-11-05)** The plugin folder holds only the files Claude loads. `/adcopilot-tiktok-ads:setup` spots a connector added by hand.
 

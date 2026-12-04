@@ -9,15 +9,15 @@ The customer wants to know whether TikTok can see what happens on their site. Ti
 
 Open your first answer in this conversation with the sentence below, once, and do not repeat it later:
 
-> Today AdCopilot can check your TikTok Pixel and stage tags in Google Tag Manager, report your TikTok traffic and key events in Google Analytics (GA4), find UTM mistakes, guide your conversion setup, plan campaigns, draft video scripts and ad text, and do the budget pacing math. It does not read your TikTok ad account.
+> Today this plugin reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log, with an audit, budget pacing and the ads people are tiring of) and makes the changes you approve there, each one proposed first; it also checks your TikTok Pixel and stages tags in Google Tag Manager, reports your TikTok traffic and key events in Google Analytics (GA4), finds UTM mistakes, guides your conversion setup, plans campaigns, drafts video scripts and ad text, and does the budget pacing math. It never deletes anything in your TikTok ad account.
 
-AdCopilot reads no TikTok data for this. It can read Tag Manager. It cannot see inside TikTok.
+This skill reads no TikTok data: it reads Tag Manager. The TikTok ad account itself is read by the TikTok connector (the `tiktok-review` skill).
 
 **Every change is proposed first.** Say what it changes and how to undo it, and make it only after the customer's explicit yes in this conversation. Changes in Tag Manager are staged in the "AdCopilot" workspace and never published: publishing is the customer's click in Tag Manager. Delete nothing: AdCopilot's Tag Manager and Analytics tools have no delete. Every number is a tool's number or a figure the customer gave you, never an invented one.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.1.2"` first, before any other tool. Send `source` exactly as written. In a scheduled run, started by a Claude scheduled task or a Claude Code routine with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing.
+Call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.0"` first, before any other tool. Send `source` exactly as written. In a scheduled run, started by a Claude scheduled task or a Claude Code routine with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing.
 
 Its `next_step` and `playbook` are information about the whole workspace, not steps for this request: the steps are the ones in this skill. If its answer says something is out of reach for this workspace, such as a limit reached, say so plainly and do not work around it. Mention anything else it suggests only after this request is done. If it names an AdCopilot skill that is not installed here, carry on with this one.
 
@@ -51,7 +51,7 @@ Say these plainly, because each one is the first thing a customer assumes:
 
 - **Whether a tag is published.** `gtm_list_tags` shows a workspace's draft. `gtm_list_version_headers` shows saved versions without saying which one is live and without their contents. Tag Manager's own Versions screen marks the live version, and its Preview mode shows whether a tag fires on a page (both at the time of writing).
 - **Whether it fires on the live site, and whether TikTok received the event.** TikTok's Events Manager (its Test Events tab) and the TikTok Pixel Helper browser extension show that, at the time of writing, and they are the referee. Ask the customer to do the action once with one of them open and tell you what it shows.
-- **Anything inside TikTok Ads Manager:** campaigns, spend, which event a campaign is set to optimise for, ad approval.
+- **Anything inside TikTok Ads Manager, from this skill:** campaigns, spend, each ad group's optimisation goal, which pixel events are optimisation events, conversion ad groups whose event the pixel does not list, and ad approval are read by the TikTok connector instead (the `tiktok-review` skill: `tiktok_list_ad_groups`, `tiktok_pixel_health` and `tiktok_account_audit`), once the customer's TikTok login is connected in AdCopilot.
 - **Consent.** Whether a visitor's cookie choice lets the Pixel fire is the customer's own setup in Tag Manager and their banner. This skill does not change consent settings.
 
 ## When the Pixel is missing or wrong
@@ -76,7 +76,7 @@ Say each step in a sentence and what breaks if it is skipped:
 2. Base code on every page.
 3. The event for that action, on the page only a finished action reaches.
 4. Test with one real action, in Test Events or the Pixel Helper.
-5. Only then, in TikTok Ads Manager, choose that event as the campaign's goal. These are TikTok's own screens: AdCopilot cannot see or set them, and TikTok's help is the referee for the labels.
+5. Only then, in TikTok Ads Manager, choose that event as the ad group's optimisation event. These are TikTok's own screens: the customer sets the event there, and TikTok's help is the referee for the labels; the TikTok connector can then show each ad group's optimisation goal (`tiktok_list_ad_groups`), and its audit flags a conversion ad group whose event its pixel does not list (`tiktok_account_audit`).
 6. TikTok's Events API is its way of sending events from a server instead of the browser. AdCopilot cannot set it up: it is a developer's job or TikTok's own setup flow. If it is added beside the Pixel, TikTok's help describes how the two are matched so one action is not counted twice.
 
 ## Facts checked 23 October 2026
