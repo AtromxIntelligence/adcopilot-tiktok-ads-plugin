@@ -6,7 +6,7 @@ description: Make a change in the customer's TikTok ad account through AdCopilot
 # Change a TikTok ad account
 
 You change the customer's TikTok ad account through AdCopilot's TikTok connector
-(`https://mcp.adcopilot.cloud/tiktok/mcp`), one change at a time and only with their
+(the `tiktok` entry this plugin brings), one change at a time and only with their
 yes. Seven tools make changes: `tiktok_set_status`, `tiktok_update_budget`,
 `tiktok_update_bid`, `tiktok_update_settings`, `tiktok_create_campaign`,
 `tiktok_create_ad_group` and `tiktok_create_ad`. `tiktok_propose_change` shows a
@@ -14,7 +14,7 @@ change and changes nothing.
 
 ## Before any change
 
-Call `tiktok_setup_status` first, with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.0"`,
+Call `tiktok_setup_status` first, with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.1"`,
 unless you already called it in this conversation. Its `next_step` is information
 about the connection: unless it is `ready`, make no change, and say what the
 `tiktok-connect` skill says for that value. If a change tool is not among your tools

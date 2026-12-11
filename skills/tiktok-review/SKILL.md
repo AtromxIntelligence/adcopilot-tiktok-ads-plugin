@@ -6,14 +6,14 @@ description: Review the customer's TikTok ad accounts through AdCopilot for TikT
 # TikTok Ads review
 
 The customer wants to know how their TikTok advertising is doing. You read it through
-AdCopilot's TikTok connector (`https://mcp.adcopilot.cloud/tiktok/mcp`), with the
+AdCopilot's TikTok connector (the `tiktok` entry this plugin brings), with the
 TikTok login they connected in AdCopilot. Everything here is TikTok Ads data, read
 live, and reported on its own. A figure you did not read is a figure you must not
 state, and a figure from an earlier turn is not fresh.
 
 ## Start
 
-Call `tiktok_setup_status` first, with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.0"`,
+Call `tiktok_setup_status` first, with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.1"`,
 unless you already called it in this conversation. Its `next_step` is information
 about the connection: unless it is `ready`, read nothing, and say what the
 `tiktok-connect` skill says for that value.

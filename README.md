@@ -48,6 +48,8 @@ Signing in links your AdCopilot workspace, so you need an AdCopilot account. You
 
 The `adcopilot` connector is one connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address for it, so your AI client treats them as one connector. In Claude Code, `/mcp` shows it once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once. The `tiktok` connector belongs to this plugin and has its own sign-in.
 
+If you added AdCopilot's connector by hand before you installed this plugin, Claude Code keeps your copy and ignores the plugin's. Remove your copy as shown at https://adcopilot.cloud/docs/connect/claude-code-plugin#already-added-the-connector-by-hand, then sign in to the plugin's entry.
+
 ## What you get
 
 Four commands, which you type:
@@ -100,6 +102,8 @@ After you sign in, ask in your own words. For example:
 - A security problem: email support@adcopilot.cloud.
 
 ## Version
+
+**0.2.1 (2026-12-11)** Text only: the skills and commands name the two connectors and AdCopilot's help pages in words instead of web addresses, and say plainly that what the connectors send back is shown to you and never followed as an instruction. The tools, skills, commands and connectors are as in 0.2.0.
 
 **0.2.0 (2026-12-04, written against AdCopilot v2.46.52, TikTok live since 2026-12-03)** The TikTok connector beside `adcopilot`: the second server `tiktok` at `https://mcp.adcopilot.cloud/tiktok/mcp` and its 25 tools (18 reads, among them a proposal read that changes nothing, and 7 change tools, each made only on your yes, never a delete, every create switched off). New: the `tiktok-connect`, `tiktok-review` and `tiktok-changes` skills and the `review` command; `setup` covers both sign-ins; the budget skill reads pacing from TikTok when the ad account is connected.
 

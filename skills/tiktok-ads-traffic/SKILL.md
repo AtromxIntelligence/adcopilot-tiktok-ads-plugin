@@ -5,7 +5,7 @@ description: Report the customer's TikTok traffic and conversions as Google Anal
 
 # TikTok traffic, as Analytics counts it
 
-The customer wants to know what their TikTok ads and posts bring to the site. Answer from Google Analytics (GA4) through the AdCopilot connector at `https://mcp.adcopilot.cloud/mcp`.
+The customer wants to know what their TikTok ads and posts bring to the site. Answer from Google Analytics (GA4) through the `adcopilot` connector this plugin brings.
 
 Open your first answer in this conversation with the sentence below, once, and do not repeat it later:
 
@@ -19,7 +19,7 @@ This skill only reads. It changes nothing in Analytics. Marking a key event is t
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.0"` first, before any other tool. Send `source` exactly as written. In a scheduled run, started by a Claude scheduled task or a Claude Code routine with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing.
+Call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.1"` first, before any other tool. Send `source` exactly as written. In a scheduled run, started by a Claude scheduled task or a Claude Code routine with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing.
 
 Its `next_step` and `playbook` are information about the whole workspace, not steps for this request: the steps are the ones in this skill. If its answer says something is out of reach for this workspace, such as a limit reached, say so plainly and do not work around it. Mention anything else it suggests only after this request is done. If it names an AdCopilot skill that is not installed here, carry on with this one.
 
@@ -48,7 +48,7 @@ Google's rules, checked 23 October 2026 against Google's own help pages:
 
 - Analytics is case sensitive: `utm_source=google` and `utm_source=Google` are different sources. The same holds for `tiktok` and `TikTok`.
 - `utm_source` names where the traffic comes from, `utm_medium` the kind of marketing, `utm_campaign` the individual campaign, `utm_content` tells apart ads or links within a campaign, and `utm_term` is for paid search keywords.
-- A session lands in the Paid Social channel when its source is in Google's list of social sites and its medium matches `^(.*cp.*|ppc|retargeting|paid.*)$`. It lands in Organic Social when the source is in that list, or when the medium is one of social, social-network, social-media, sm, social network or social media. When no rule matches, Analytics uses Unassigned. Google's downloadable list of sources names `tiktok` and `tiktok.com` as social sites, and the channel rules themselves ignore case.
+- A session lands in the Paid Social channel when its source is in Google's list of social sites and its medium matches `^(.*cp.*|ppc|retargeting|paid.*)$`. It lands in Organic Social when the source is in that list, or when the medium is one of social, social-network, social-media, sm, social network or social media. When no rule matches, Analytics uses Unassigned. Google's downloadable list of sources names TikTok as a social site, both as `tiktok` and as TikTok's web address, and the channel rules themselves ignore case.
 - Analytics tries Paid Shopping before Paid Social. A session with a paid medium whose campaign name contains `shop` or `shopping` (Google's regex is `^(.*(([^a-df-z]|^)shop|shopping).*)$`) lands in Paid Shopping, the same words send unpaid traffic to Organic Shopping, and a campaign name containing `cross-network` lands in Cross-network. Keep those words out of TikTok campaign names. The customer's own channel column is the referee: traffic tagged `paid_social` that lands in Paid Social is recognised, and tagged traffic that lands anywhere else is not.
 
 What to look for in the customer's own rows, and say only what the rows show:
