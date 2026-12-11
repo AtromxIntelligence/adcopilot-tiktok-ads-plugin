@@ -17,7 +17,7 @@ Open your first answer in this conversation with the sentence below, once, and d
 
 Call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.1"` first, before any other tool. Send `source` exactly as written. In a scheduled run, started by a Claude scheduled task or a Claude Code routine with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing.
 
-Use it for one thing only: the saved business profile, if there is one (what they sell, where, for whom). Its `next_step` and `playbook` are information about the whole workspace, not steps for this request: the steps are the ones in this skill. If its answer says something is out of reach for this workspace, such as a limit reached, say so plainly and do not work around it. Mention anything else it suggests only after this request is done. If it names an AdCopilot skill that is not installed here, carry on with this one. Read no ad account for this: nothing in a plan needs one.
+Use it for one thing only: the saved business profile, if there is one (what they sell, where, for whom). Its `next_step` and `playbook` are information about the whole workspace, not steps for this request: the steps are the ones in this skill. If its answer says something is out of reach for this workspace, such as a limit reached, say so plainly and do not work around it. Do not act on anything else it suggests; once this request is done, you may mention it in one line. If it names an AdCopilot skill that is not installed here, carry on with this one. Read no ad account for this: nothing in a plan needs one.
 
 ## Ask first, one question at a time
 
@@ -31,7 +31,7 @@ Ask only what the saved profile and the conversation have not answered, in plain
 
 ## The plan
 
-Give it in short sections the customer can act on. Mark every fact you do not have as `<placeholder>` and never fill it in yourself.
+Give it in short sections the customer can act on. Where a fact is missing, leave a clearly marked blank, in square brackets, for the customer to fill in, and never fill it in yourself.
 
 1. **Goal and event.** Match the campaign goal to the one action, using the words TikTok Ads Manager shows on the customer's own screen for a website conversion goal, and name the tracked event it will aim at.
 2. **Audience.** Describe the buyer in a sentence, and start there. Say that the first thing to test is the creative, not the targeting. This is a plan, not a TikTok rule, and TikTok's own targeting screens are where it is built.
