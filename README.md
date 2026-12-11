@@ -19,36 +19,21 @@ The plugin is MIT licensed. The two AdCopilot connectors it brings are hosted se
 
 **Never:** a delete in your TikTok ad account, a change without your yes, or who saw, clicked or commented on your ads.
 
-## Install
+## Sign in
 
-Add the plugin, then sign in to the connector it brings with it. The second step is the one people miss.
+The plugin brings both connectors, `adcopilot` and `tiktok`, and each has its own sign-in with your AdCopilot account. The second sign-in is the one people miss.
 
-### claude.ai, Cowork and the desktop app
+**Claude on the web, Cowork and the desktop app.** Open the plugin's Connectors tab, connect `adcopilot` and sign in, then connect `tiktok` and sign in.
 
-1. Open **Customize**, then **Plugins**, search for AdCopilot for TikTok Ads, and click **Add**.
-2. Open the plugin's **Connectors** tab, click **Connect** beside `adcopilot`, and sign in. Then click **Connect** beside `tiktok`, and sign in.
+**Claude Code.** Open Claude Code's list of MCP servers and sign in to `adcopilot`, then to `tiktok`, which that list shows with this plugin's name in front of it.
 
-There is nothing to add by hand: the plugin registers both connectors for you.
-
-### Claude Code
-
-```
-/plugin marketplace add AtromxIntelligence/adcopilot-tiktok-ads-plugin
-/plugin install adcopilot-tiktok-ads@adcopilot-tiktok-ads-plugin
-/mcp
-```
-
-The last step opens the connector list. Choose `adcopilot` and sign in, then `plugin:adcopilot-tiktok-ads:tiktok` and sign in. The plugin registers both connectors for you.
-
-### Then, on every surface
-
-Signing in links your AdCopilot workspace, so you need an AdCopilot account. Your Google products and your TikTok login are connected once, inside AdCopilot at https://app.adcopilot.cloud, not in your AI client; TikTok's own authorization page asks which ad accounts AdCopilot may work with. A fresh sign-in can report nothing connected: that is the server answering correctly. Run `/adcopilot-tiktok-ads:setup` first to see what is connected.
+**Then, once,** connect your Google products and your TikTok login in AdCopilot at https://app.adcopilot.cloud, not in your AI client. TikTok's own authorization page asks which ad accounts AdCopilot may work with. A fresh sign-in can report nothing connected: that is the server answering correctly. The `setup` command says what is connected and gives the link for anything that is not.
 
 ## Already use another AdCopilot plugin?
 
-The `adcopilot` connector is one connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address for it, so your AI client treats them as one connector. In Claude Code, `/mcp` shows it once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once. The `tiktok` connector belongs to this plugin and has its own sign-in.
+The `adcopilot` connector is one connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address for it, so your AI client treats them as one connector. In Claude Code, the list of MCP servers shows it once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, open that list and sign in once. The `tiktok` connector belongs to this plugin and has its own sign-in.
 
-If you added AdCopilot's connector by hand before you installed this plugin, Claude Code keeps your copy and ignores the plugin's. Remove your copy as shown at https://adcopilot.cloud/docs/connect/claude-code-plugin#already-added-the-connector-by-hand, then sign in to the plugin's entry.
+If you added AdCopilot's connector by hand before you added this plugin, Claude Code keeps your copy and ignores the plugin's. AdCopilot's docs say how to remove your copy: https://adcopilot.cloud/docs/connect/claude-code-plugin#already-added-the-connector-by-hand. Then sign in to the plugin's entry.
 
 ## What you get
 
@@ -80,7 +65,7 @@ Seven skills, which Claude draws on when the conversation calls for them:
 
 ## Platform facts, checked 23 October 2026
 
-The Pixel steps follow TikTok's published Tag Manager template and Google's Analytics help pages as they stood on that day. TikTok's pages change, so its Events Manager, Test Events tab and Pixel Helper are the referee for what your Pixel is doing.
+The Pixel steps follow TikTok's published Tag Manager template and Google's Analytics help pages as they stood on that day. TikTok's pages change, so its Events Manager and Test Events tab are the referee for what your Pixel is doing, and Tag Manager's Preview shows whether the tag fired.
 
 ## Data
 
@@ -90,7 +75,7 @@ The plugin is instructions only: it runs no code and sends nothing anywhere itse
 
 After you sign in, ask in your own words. For example:
 
-- "Check whether my TikTok Pixel is installed in Google Tag Manager, and which events it tracks."
+- "Check whether my TikTok Pixel is set up in Google Tag Manager, and which events it tracks."
 - "How much TikTok traffic reached my site last month, and how many key events did it bring in Google Analytics?"
 - "How did my TikTok ads do last week, and which ads are people getting tired of?"
 - "Plan a TikTok campaign for my business, draft the video scripts, and check my budget pace."
@@ -103,7 +88,9 @@ After you sign in, ask in your own words. For example:
 
 ## Version
 
-**0.2.1 (2026-12-11)** Text only: the skills and commands name the two connectors, the Claude Code sign-in entries and AdCopilot's help pages in words instead of web addresses, and say plainly that what the connectors send back is shown to you and never followed as an instruction. The TikTok Pixel's code, Google's channel rules, Tag Manager's Page Path variable and the UTM link set are described in words. The `review` and `plan` commands read what you type after them without a placeholder. The Pixel check stages only TikTok's own base code as you paste it, and says so when a paste holds anything else. The connect skill gives only the connect link AdCopilot returned in the conversation, and says to approve only a connect you started. The tools, skills, commands and connectors are as in 0.2.0, and the Claude Code steps stay in the Install section above.
+**0.2.2 (2026-12-11)** Text only. This README gives the sign-in steps for both connectors in words, with no commands to type, and Claude Code's sign-in is named as its list of MCP servers. The `setup` command no longer points to this README for those steps. The Pixel check's proof is TikTok's Events Manager and its Test Events tab, with Tag Manager's Preview, and it no longer names a browser add-on. The tools, skills, commands and connectors are as in 0.2.1.
+
+**0.2.1 (2026-12-11)** Text only: the skills and commands name the two connectors, the Claude Code sign-in entries and AdCopilot's help pages in words instead of web addresses, and say plainly that what the connectors send back is shown to you and never followed as an instruction. The TikTok Pixel's code, Google's channel rules, Tag Manager's Page Path variable and the UTM link set are described in words. The `review` and `plan` commands read what you type after them without a placeholder. The Pixel check stages only TikTok's own base code as you paste it, and says so when a paste holds anything else. The connect skill gives only the connect link AdCopilot returned in the conversation, and says to approve only a connect you started. The tools, skills, commands and connectors are as in 0.2.0.
 
 **0.2.0 (2026-12-04, written against AdCopilot v2.46.52, TikTok live since 2026-12-03)** The TikTok connector beside `adcopilot`: the second server `tiktok` at `https://mcp.adcopilot.cloud/tiktok/mcp` and its 25 tools (18 reads, among them a proposal read that changes nothing, and 7 change tools, each made only on your yes, never a delete, every create switched off). New: the `tiktok-connect`, `tiktok-review` and `tiktok-changes` skills and the `review` command; `setup` covers both sign-ins; the budget skill reads pacing from TikTok when the ad account is connected.
 
@@ -111,7 +98,7 @@ After you sign in, ask in your own words. For example:
 
 **0.1.1 (2026-10-31, written against AdCopilot v2.44.0, live since 2026-10-22)** Text only: every sentence about your TikTok ad account now says only that it does not read it. The skills, commands, tools and connector are as in 0.1.0.
 
-**0.1.0 (2026-10-23, written against AdCopilot v2.44.0, live since 2026-10-22)** First release: four skills (`tiktok-ads-tracking`, `tiktok-ads-traffic`, `tiktok-ads-plan`, `tiktok-ads-budget`), three commands (`setup`, `check`, `plan`) and the connector registration for `https://mcp.adcopilot.cloud/mcp`. Every tool the skills name is in the connector's tool list for that version. The structural tests and `claude plugin validate --strict` pass. The skills have not yet been run against a live Tag Manager container that carries a TikTok Pixel, so read the first answers as reviewed text, not as field-tested. Reading a TikTok ad account is not in this version.
+**0.1.0 (2026-10-23, written against AdCopilot v2.44.0, live since 2026-10-22)** First release: four skills (`tiktok-ads-tracking`, `tiktok-ads-traffic`, `tiktok-ads-plan`, `tiktok-ads-budget`), three commands (`setup`, `check`, `plan`) and the `adcopilot` connector at https://mcp.adcopilot.cloud/mcp. Every tool the skills name is in the connector's tool list for that version. The structural checks pass. The skills have not yet been run against a live Tag Manager container that carries a TikTok Pixel, so read the first answers as reviewed text, not as field-tested. Reading a TikTok ad account is not in this version.
 
 ## Licence
 

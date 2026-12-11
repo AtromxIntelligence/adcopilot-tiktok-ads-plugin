@@ -20,7 +20,7 @@ repeat it in later answers.
 ## Start
 
 Call `tiktok_setup_status` first, before any other TikTok tool, with
-`source: "claude-plugin/adcopilot-tiktok-ads/0.2.1"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-tiktok-ads/0.2.2"`. Send `source` exactly as
 written. In a scheduled run (a Claude scheduled task or routine with nobody there to
 answer; this plugin schedules nothing, but one may exist) send
 `source: "claude-scheduled"` instead, read only, and change nothing. It reads
