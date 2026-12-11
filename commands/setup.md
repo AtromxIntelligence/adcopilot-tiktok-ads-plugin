@@ -9,7 +9,7 @@ Open your first answer with this, in these words, once:
 This plugin has two connectors, and each has its own sign-in: `adcopilot` for Google
 Tag Manager and Google Analytics, and `tiktok` for your TikTok ad accounts.
 
-Then call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.1"`,
+Then call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.2"`,
 before any other tool of the `adcopilot` connector, and `tiktok_setup_status` with the
 same `source`, before any other tool of the `tiktok` connector. Send `source` exactly
 as written. In a scheduled run, started by a Claude scheduled task or a Claude Code
@@ -46,7 +46,6 @@ is using, as one question.
   TikTok, `tiktok`, which Claude Code lists with this plugin's name,
   `adcopilot-tiktok-ads`, in front of it. If that list shows `adcopilot` under another
   AdCopilot plugin, that is the same connector, and the sign-in belongs to that entry.
-  This plugin's README gives the same steps.
 
 One thing the server cannot see, and only in Claude Code: **a copy of the connector
 added by hand**. If the customer added AdCopilot's connector by hand before adding
