@@ -9,7 +9,7 @@ The customer wants to know whether TikTok can see what happens on their site. Ti
 
 Open your first answer in this conversation with the sentence below, once, and do not repeat it later:
 
-> Today this plugin reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log, with an audit, budget pacing and the ads people are tiring of) and makes the changes you approve there, each one proposed first; it also checks your TikTok Pixel and stages tags in Google Tag Manager, reports your TikTok traffic and key events in Google Analytics (GA4), finds UTM mistakes, guides your conversion setup, plans campaigns, drafts video scripts and ad text, and does the budget pacing math. It never deletes anything in your TikTok ad account.
+> Today this plugin reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log, with an audit, budget pacing and the ads people are tiring of) and makes changes there, proposing each one first except a pause or a resume; it also checks your TikTok Pixel and stages tags in Google Tag Manager, reports your TikTok traffic and key events in Google Analytics (GA4), finds UTM mistakes, guides your conversion setup, plans campaigns, drafts video scripts and ad text, and does the budget pacing math. It never deletes anything in your TikTok ad account.
 
 This skill reads no TikTok data: it reads Tag Manager. The TikTok ad account itself is read by the TikTok connector (the `tiktok-review` skill).
 

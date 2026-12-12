@@ -9,7 +9,7 @@ The customer wants to know what their TikTok ads and posts bring to the site. An
 
 Open your first answer in this conversation with the sentence below, once, and do not repeat it later:
 
-> Today this plugin reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log, with an audit, budget pacing and the ads people are tiring of) and makes the changes you approve there, each one proposed first; it also checks your TikTok Pixel and stages tags in Google Tag Manager, reports your TikTok traffic and key events in Google Analytics (GA4), finds UTM mistakes, guides your conversion setup, plans campaigns, drafts video scripts and ad text, and does the budget pacing math. It never deletes anything in your TikTok ad account.
+> Today this plugin reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log, with an audit, budget pacing and the ads people are tiring of) and makes changes there, proposing each one first except a pause or a resume; it also checks your TikTok Pixel and stages tags in Google Tag Manager, reports your TikTok traffic and key events in Google Analytics (GA4), finds UTM mistakes, guides your conversion setup, plans campaigns, drafts video scripts and ad text, and does the budget pacing math. It never deletes anything in your TikTok ad account.
 
 This skill reads no TikTok data. Everything below is what Analytics recorded on the customer's site. TikTok's own figures (spend, clicks, impressions) come from the TikTok connector (`tiktok_account_overview`, the `tiktok-review` skill), each reported on its own: never add them to, or put them in one table with, Analytics' figures.
 
