@@ -1,6 +1,6 @@
 ---
 name: tiktok-changes
-description: Make a change in the customer's TikTok ad account through AdCopilot for TikTok Ads, each change but a pause or a resume proposed first, and each made only after the customer's explicit yes in the conversation. Pause or resume a campaign, ad group or ad; change a budget or a bid; rename something or change an ad group's dates; or create a campaign, ad group or ad switched off. Use when the user asks to change, pause, resume, raise, lower, rename, reschedule or create something in TikTok Ads.
+description: Make a change in the customer's TikTok ad account through AdCopilot for TikTok Ads, each change but a pause or a resume proposed first. Pause or resume a campaign, ad group or ad; change a budget or a bid; rename something or change an ad group's dates; or create a campaign, ad group or ad switched off. Use when the user asks to change, pause, resume, raise, lower, rename, reschedule or create something in TikTok Ads.
 ---
 
 # Change a TikTok ad account
