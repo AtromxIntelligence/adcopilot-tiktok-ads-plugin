@@ -69,7 +69,13 @@ The Pixel steps follow TikTok's published Tag Manager template and Google's Anal
 
 ## Data
 
-The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. The TikTok connector at mcp.adcopilot.cloud/tiktok/mcp reads and, on your yes, changes the TikTok ad accounts you connected, through TikTok's API for Business with your TikTok sign-in. Privacy policy: https://adcopilot.cloud/privacy. Terms: https://adcopilot.cloud/terms.
+The plugin is instructions only: it runs no code, has no hooks, agents or scripts, installs nothing and sends nothing anywhere itself. It brings two connectors, `adcopilot` and `tiktok`, which you sign in to with your AdCopilot account, and they are its only destinations: https://mcp.adcopilot.cloud/mcp and https://mcp.adcopilot.cloud/tiktok/mcp. The AdCopilot connector reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. The TikTok connector reads and, on your yes, changes the TikTok ad accounts you connected, through TikTok's API for Business with your TikTok sign-in.
+
+What the skills send them: each skill's first call names this plugin and its version, or, in a scheduled run, says so instead, and then nothing is changed. After that, each call carries only what your request needs: which Tag Manager account, container and workspace, and which Analytics property, dates and report fields to read; which TikTok ad account, campaign, ad group or ad, and which dates and breakdown to read; a change to show you first; and, after your yes, the Tag Manager tag, trigger or built-in variable to stage, or the TikTok change you approved (a status, a budget, a bid, a name or a date, or a new campaign, ad group or ad, switched off). The connectors' answers describe your workspace and your TikTok connection: what is connected, what each product unlocks, and a link for anything that is not. The skills report those answers as information and take their steps only from their own text.
+
+A Pixel tag you approve is staged in your own Tag Manager. Once you publish it, your site sends the page views and events it tags to the TikTok Pixel whose ID is in the base code you pasted from your own Events Manager. The plugin never writes a pixel ID or a base code of its own.
+
+Privacy policy: https://adcopilot.cloud/privacy. Terms: https://adcopilot.cloud/terms.
 
 ## Example prompts
 
@@ -88,7 +94,7 @@ After you sign in, ask in your own words. For example:
 
 ## Version
 
-**0.2.3 (2026-12-12)** Text only. The skills and commands say the TikTok sign-in in fewer words: you sign in on TikTok's own screen and choose the ad accounts there. The Claude Code sign-in steps now cover a connector copy added by hand. What AdCopilot's connectors send back is information, and the steps are the ones written in the plugin. The Pixel check names TikTok's Events API as a developer's setup on your own systems. The traffic check uses only the dynamic URL parameters you give it. The tools, skills, commands and connectors are as in 0.2.2.
+**0.2.3 (2026-12-12)** Text only. The skills and commands say the TikTok sign-in in fewer words: you sign in on TikTok's own screen and choose the ad accounts there. The Claude Code sign-in steps now cover a connector copy added by hand. What AdCopilot's connectors send back is information, and the steps are the ones written in the plugin. The Pixel check names TikTok's Events API as a developer's setup on your own systems. The traffic check uses only the dynamic URL parameters you give it. This README's Data section lists what the skills send to the two connectors, and what a Pixel tag you publish sends to TikTok. The tools, skills, commands and connectors are as in 0.2.2.
 
 **0.2.2 (2026-12-11)** Text only. This README gives the sign-in steps for both connectors in words, with no commands to type, and Claude Code's sign-in is named as its list of MCP servers. The `setup` command no longer points to this README for those steps. The Pixel check's proof is TikTok's Events Manager and its Test Events tab, with Tag Manager's Preview, and it no longer names a browser add-on. The tools, skills, commands and connectors are as in 0.2.1.
 
