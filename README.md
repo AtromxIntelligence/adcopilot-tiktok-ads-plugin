@@ -27,7 +27,7 @@ The plugin brings both connectors, `adcopilot` and `tiktok`, and each has its ow
 
 **Claude Code.** Open Claude Code's list of MCP servers and sign in to `adcopilot`, then to `tiktok`, which that list shows with this plugin's name in front of it.
 
-**Then, once,** connect your Google products and your TikTok login in AdCopilot at https://app.adcopilot.cloud, not in your AI client. TikTok's own authorization page asks which ad accounts AdCopilot may work with. A fresh sign-in can report nothing connected: that is the server answering correctly. The `setup` command says what is connected and gives the link for anything that is not.
+**Then, once,** connect your Google products and your TikTok login in AdCopilot at https://app.adcopilot.cloud, not in your AI client. TikTok's own screen asks which ad accounts AdCopilot may work with. A fresh sign-in can report nothing connected: that is the server answering correctly. The `setup` command says what is connected and gives the link for anything that is not.
 
 ## Already use another AdCopilot plugin?
 
@@ -69,7 +69,7 @@ The Pixel steps follow TikTok's published Tag Manager template and Google's Anal
 
 ## Data
 
-The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. The TikTok connector at mcp.adcopilot.cloud/tiktok/mcp reads and, on your yes, changes the TikTok ad accounts you connected, through TikTok's API for Business with your TikTok authorization. Privacy policy: https://adcopilot.cloud/privacy. Terms: https://adcopilot.cloud/terms.
+The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. The TikTok connector at mcp.adcopilot.cloud/tiktok/mcp reads and, on your yes, changes the TikTok ad accounts you connected, through TikTok's API for Business with your TikTok sign-in. Privacy policy: https://adcopilot.cloud/privacy. Terms: https://adcopilot.cloud/terms.
 
 ## Example prompts
 
@@ -82,11 +82,13 @@ After you sign in, ask in your own words. For example:
 
 ## Support
 
-- Something wrong with the plugin (a command, a skill, this README): [open an issue here](https://github.com/AtromxIntelligence/adcopilot-tiktok-ads-plugin/issues).
+- Something wrong with the plugin (a command, a skill, this README): open an issue at https://github.com/AtromxIntelligence/adcopilot-tiktok-ads-plugin/issues.
 - Something wrong with the connector (sign-in, a tool call, your account): support@adcopilot.cloud.
 - A security problem: email support@adcopilot.cloud.
 
 ## Version
+
+**0.2.3 (2026-12-12)** Text only. The skills and commands say the TikTok sign-in in fewer words: you sign in on TikTok's own screen and choose the ad accounts there. The Claude Code sign-in steps now cover a connector copy added by hand. What AdCopilot's connectors send back is information, and the steps are the ones written in the plugin. The Pixel check names TikTok's Events API as a developer's setup on your own systems. The traffic check uses only the dynamic URL parameters you give it. The tools, skills, commands and connectors are as in 0.2.2.
 
 **0.2.2 (2026-12-11)** Text only. This README gives the sign-in steps for both connectors in words, with no commands to type, and Claude Code's sign-in is named as its list of MCP servers. The `setup` command no longer points to this README for those steps. The Pixel check's proof is TikTok's Events Manager and its Test Events tab, with Tag Manager's Preview, and it no longer names a browser add-on. The tools, skills, commands and connectors are as in 0.2.1.
 
@@ -102,4 +104,4 @@ After you sign in, ask in your own words. For example:
 
 ## Licence
 
-MIT. Copyright Atromx Intelligence Private Limited. See [LICENSE](LICENSE).
+MIT. Copyright Atromx Intelligence Private Limited. See the LICENSE file.

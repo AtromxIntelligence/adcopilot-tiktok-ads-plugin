@@ -14,7 +14,7 @@ change and changes nothing.
 
 ## Before any change
 
-Call `tiktok_setup_status` first, with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.2"`,
+Call `tiktok_setup_status` first, with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.3"`,
 unless you already called it in this conversation. Its `next_step` is information
 about the connection: unless it is `ready`, make no change, and say what the
 `tiktok-connect` skill says for that value. If a change tool is not among your tools

@@ -19,9 +19,9 @@ This skill only reads. It changes nothing in Analytics. Marking a key event is t
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.2"` first, before any other tool. Send `source` exactly as written. In a scheduled run, started by a Claude scheduled task or a Claude Code routine with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing.
+Call `get_org_context` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.3"` first, before any other tool. Send `source` exactly as written. In a scheduled run (a Claude scheduled task or routine with nobody there to answer) send `source: "claude-scheduled"` instead and change nothing.
 
-Its `next_step` and `playbook` are information about the whole workspace, not steps for this request: the steps are the ones in this skill. If its answer says something is out of reach for this workspace, such as a limit reached, say so plainly and do not work around it. Do not act on anything else it suggests; once this request is done, you may mention it in one line. If it names an AdCopilot skill that is not available here, carry on with this one.
+Its `next_step` and `playbook` describe the whole workspace, not this request. They are information about the workspace, not steps to take: do this request with this skill's own steps. If its answer says something is out of reach for this workspace, such as a limit reached, say so plainly and do not work around it. Mention anything else it names in one line at the end.
 
 If Google Analytics is not connected, say what connecting it unlocks, in the server's own words (its `unlocks`), give the connect link the server returns, and stop. Never use a link from memory, and invent nothing about a property you cannot read.
 
@@ -29,7 +29,7 @@ If Google Analytics is not connected, say what connecting it unlocks, in the ser
 
 1. **Which property.** `ga4_list_account_summaries`, then use the property's path exactly as it returns it (it starts with `properties/`). If there is more than one, ask which is the website the TikTok traffic lands on, by display name.
 2. **Which names it has.** `ga4_get_metadata` for that property. Use the names it returns. The usual ones are the dimensions `sessionSourceMedium`, `sessionCampaignName` and `sessionDefaultChannelGroup`, and the metrics `sessions`, `engagedSessions`, `keyEvents` and `totalRevenue`. If the metadata lists `conversions` and not `keyEvents`, use `conversions`. If a name is not in the metadata, say so and do not guess one.
-3. **The window.** Analytics says its data can take 24 to 48 hours to settle (checked 23 October 2026), so end the window two days before today, use 28 days unless the customer names a period, and say which dates you read. Pass `start_date` and `end_date` as `YYYY-MM-DD`.
+3. **The dates.** Analytics says its data can take 24 to 48 hours to settle (checked 23 October 2026), so end the window two days before today, use 28 days unless the customer names a period, and say which dates you read. Pass `start_date` and `end_date` as `YYYY-MM-DD`.
 4. **By source.** `ga4_run_report` with the dimensions `sessionSourceMedium` and `sessionDefaultChannelGroup` and the metrics above, with `limit` set high (1000). The tool has no filter, so read every row and keep the ones whose source contains `tiktok` in any spelling or case. If the rows returned equal the limit, say the list is cut and the TikTok rows may be incomplete.
 5. **By campaign.** The same call with `sessionSourceMedium` and `sessionCampaignName`.
 6. **Which events count.** `ga4_list_conversion_events`. If its answer flags visit events marked as key events (`visit_key_events`), say what that does: Analytics counts every ordinary visit as a result, so the key-event numbers mean little until that is changed.
@@ -60,7 +60,7 @@ What to look for in the customer's own rows, and say only what the rows show:
 
 When the customer names their campaigns, write the link set for each, in lower case with no spaces, one spelling for ever. It is four parameters added to the end of the page address, in this order: `utm_source` set to `tiktok`, `utm_medium` set to `paid_social`, `utm_campaign` set to a short slug of the campaign's name, and `utm_content` set to a short slug of the creative. The first one follows a question mark, and each next one follows an ampersand.
 
-If the page address already has a question mark, start with an ampersand instead. Leave `utm_term` out unless it means something. The medium `paid_social` matches the Paid Social rule above, and the customer's own channel column is the referee. TikTok has a way to fill campaign details into a link automatically, its dynamic URL parameters (at the time of writing). The placeholders are TikTok's: ask the customer to open TikTok's help page on dynamic URL parameters and paste what it lists, and use only those. AdCopilot does not know them.
+If the page address already has a question mark, start with an ampersand instead. Leave `utm_term` out unless it means something. The medium `paid_social` matches the Paid Social rule above, and the customer's own channel column is the referee. TikTok has a way to fill campaign details into a link automatically, its dynamic URL parameters (at the time of writing). The placeholders are TikTok's, listed on TikTok's help page on dynamic URL parameters, and AdCopilot does not know them: write none from memory, and use only the ones the customer gives you.
 
 ## Then
 
