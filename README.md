@@ -51,7 +51,7 @@ Seven skills, which Claude draws on when the conversation calls for them:
 - **tiktok-changes** makes changes in your TikTok ad account, each proposed first except a pause or a resume (`tiktok_propose_change` and the seven change tools above).
 - **tiktok-ads-tracking** reads Tag Manager (`get_org_context`, `gtm_list_accounts`, `gtm_list_containers`, `gtm_list_workspaces`, `gtm_list_tags`, `gtm_list_triggers`, `gtm_list_version_headers`) and stages tags it proposed first (`gtm_create_trigger`, `gtm_create_tag`, `gtm_list_built_in_variables`, `gtm_enable_built_in_variable`).
 - **tiktok-ads-traffic** reads Analytics (`get_org_context`, `ga4_list_account_summaries`, `ga4_get_metadata`, `ga4_run_report`, `ga4_list_conversion_events`).
-- **tiktok-ads-plan** writes the plan and the creative. It reads only your saved business profile (`get_org_context`).
+- **tiktok-ads-plan** writes the plan and the creative. It reads no ad account: it checks the TikTok connection (`tiktok_setup_status`) and reads your saved business profile (`get_org_context`) when the `adcopilot` sign-in is done.
 - **tiktok-ads-budget** reads budget pacing from your connected ad account (`tiktok_budget_pacing`), or does the arithmetic from your figures.
 
 ## What it will not do
