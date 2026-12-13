@@ -21,13 +21,13 @@ The plugin is MIT licensed. The two AdCopilot connectors it brings are hosted se
 
 ## Sign in
 
-The plugin brings both connectors, `adcopilot` and `tiktok`, and each has its own sign-in with your AdCopilot account. The second sign-in is the one people miss.
+The plugin brings two connectors, and each has its own sign-in with your AdCopilot account. Sign in to `tiktok` first: it is the one for your TikTok ad accounts. Sign in to `adcopilot` too only if you also use Google Tag Manager or Google Analytics with this plugin.
 
-**Claude on the web, Cowork and the desktop app.** Open the plugin's Connectors tab, connect `adcopilot` and sign in, then connect `tiktok` and sign in.
+**Claude on the web, Cowork and the desktop app.** Open the plugin's Connectors tab, connect `tiktok` and sign in. Connect `adcopilot` and sign in only if you also use Tag Manager or Analytics.
 
-**Claude Code.** Open Claude Code's list of MCP servers and sign in to `adcopilot`, then to `tiktok`, which that list shows with this plugin's name in front of it.
+**Claude Code.** Open Claude Code's list of MCP servers and sign in to `tiktok`, which that list shows with this plugin's name in front of it. Sign in to `adcopilot` only if you also use Tag Manager or Analytics.
 
-**Then, once,** connect your Google products and your TikTok login in AdCopilot at https://app.adcopilot.cloud, not in your AI client. TikTok's own screen asks which ad accounts AdCopilot may work with. A fresh sign-in can report nothing connected: that is the server answering correctly. The `setup` command says what is connected and gives the link for anything that is not.
+**Then, once,** connect your TikTok login in AdCopilot at https://app.adcopilot.cloud, not in your AI client. TikTok's own screen asks which ad accounts AdCopilot may work with. If you use Tag Manager or Analytics here, connect them there too. A fresh sign-in can report nothing connected: that is the server answering correctly. The `setup` command says what is connected and gives the link for anything that is not.
 
 ## Already use another AdCopilot plugin?
 
