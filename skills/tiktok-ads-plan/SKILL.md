@@ -15,7 +15,7 @@ Open your first answer in this conversation with the sentence below, once, and d
 
 ## Start
 
-Call `tiktok_setup_status` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.3"` first, before any other tool, unless you already called it in this conversation. Send `source` exactly as written. In a scheduled run (a Claude scheduled task or routine with nobody there to answer) send `source: "claude-scheduled"` instead and change nothing. A plan reads no ad account, so carry on whatever its `next_step` says, and also when it cannot be called.
+Call `tiktok_setup_status` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.4"` first, before any other tool, unless you already called it in this conversation. Send `source` exactly as written. In a scheduled run (a Claude scheduled task or routine with nobody there to answer) send `source: "claude-scheduled"` instead and change nothing. A plan reads no ad account, so carry on whatever its `next_step` says, and also when it cannot be called.
 
 Then, if `get_org_context` can be called, call it with the same `source`. If it cannot be called, the `adcopilot` sign-in is not done, and a plan does not need it: do not stop, and ask the customer instead, with the questions below.
 

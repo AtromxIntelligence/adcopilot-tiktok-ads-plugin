@@ -10,7 +10,7 @@ This plugin has two connectors, and each has its own sign-in: `tiktok` for your 
 ad accounts, and `adcopilot` for Google Tag Manager and Google Analytics, needed only
 if the customer also uses those.
 
-Then call `tiktok_setup_status` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.3"`,
+Then call `tiktok_setup_status` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.4"`,
 before any other tool of the `tiktok` connector. If `get_org_context` can be called,
 call it with the same `source`, before any other tool of the `adcopilot` connector; if
 it cannot, the `adcopilot` sign-in is not done, which is fine for TikTok work. Send

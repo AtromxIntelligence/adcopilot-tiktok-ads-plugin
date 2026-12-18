@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-tiktok-ads",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "TikTok Ads help in your AI client, through AdCopilot. Today it reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log), audits them, checks budget pacing and the ads people are tiring of, and makes changes there: pause or resume, budgets, bids, names and dates, and new campaigns, ad groups and ads, created switched off. It also checks your TikTok Pixel in Google Tag Manager, reports TikTok traffic in Google Analytics (GA4), finds UTM mistakes, plans campaigns and drafts video scripts and ad text. AdCopilot proposes each change first, except a pause or a resume, and it never deletes anything in your TikTok ad account. Made by Atromx Intelligence, not by TikTok.",
   "author": {
     "name": "Atromx Intelligence",
