@@ -1,6 +1,6 @@
 ---
 name: tiktok-changes
-description: Make a change in the customer's TikTok ad account through AdCopilot for TikTok Ads, each change proposed first and made only after the customer's explicit yes in the conversation. Pause or resume a campaign, ad group or ad; change a budget or a bid; rename something or change an ad group's dates; or create a campaign, ad group or ad switched off. Use when the user asks to change, pause, resume, raise, lower, rename, reschedule or create something in TikTok Ads.
+description: Make a change in the customer's TikTok ad account through AdCopilot for TikTok Ads, each change but a pause or a resume proposed first. Pause or resume a campaign, ad group or ad; change a budget or a bid; rename something or change an ad group's dates; or create a campaign, ad group or ad switched off. Use when the user asks to change, pause, resume, raise, lower, rename, reschedule or create something in TikTok Ads.
 ---
 
 # Change a TikTok ad account
@@ -14,7 +14,7 @@ change and changes nothing.
 
 ## Before any change
 
-Call `tiktok_setup_status` first, with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.3"`,
+Call `tiktok_setup_status` first, with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.4"`,
 unless you already called it in this conversation. Its `next_step` is information
 about the connection: unless it is `ready`, make no change, and say what the
 `tiktok-connect` skill says for that value. If a change tool is not among your tools
