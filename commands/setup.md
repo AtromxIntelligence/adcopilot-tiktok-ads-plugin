@@ -6,11 +6,12 @@ Open your first answer with this, in these words, once:
 
 > Today this plugin reads the TikTok ad accounts you connect (results, campaigns, ad groups, ads, pixels, custom audiences and TikTok's change log, with an audit, budget pacing and the ads people are tiring of) and makes changes there, proposing each one first except a pause or a resume; it also checks your TikTok Pixel and stages tags in Google Tag Manager, reports your TikTok traffic and key events in Google Analytics (GA4), finds UTM mistakes, guides your conversion setup, plans campaigns, drafts video scripts and ad text, and does the budget pacing math. It never deletes anything in your TikTok ad account.
 
-This plugin has two connectors, and each has its own sign-in: `tiktok` for your TikTok
+This plugin has two connectors, and each has its own sign-in: `tiktok`, AdCopilot's
+TikTok connector (made and run by Atromx Intelligence, not by TikTok), for your TikTok
 ad accounts, and `adcopilot` for Google Tag Manager and Google Analytics, needed only
 if the customer also uses those.
 
-Then call `tiktok_setup_status` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.4"`,
+Then call `tiktok_setup_status` with `source: "claude-plugin/adcopilot-tiktok-ads/0.2.5"`,
 before any other tool of the `tiktok` connector. If `get_org_context` can be called,
 call it with the same `source`, before any other tool of the `adcopilot` connector; if
 it cannot, the `adcopilot` sign-in is not done, which is fine for TikTok work. Send
@@ -53,7 +54,7 @@ is Claude Code, ask which app the customer is using, as one question.
   A copy of either entry that was added by hand hides the plugin's own entry: remove
   the copy and sign in to the plugin's entry.
 
-Signing in to `tiktok` lets your AI client reach the TikTok connector. The TikTok
+Signing in to `tiktok` lets your AI client reach AdCopilot's TikTok connector. The TikTok
 login itself is connected in AdCopilot, which the `tiktok-connect` skill walks through.
 
 End with the one next step that fits: the `review` command to review the TikTok ad

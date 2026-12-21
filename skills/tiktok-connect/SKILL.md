@@ -6,8 +6,8 @@ description: Connect the customer's TikTok login to AdCopilot for TikTok Ads, ch
 # Connect TikTok to AdCopilot
 
 The customer wants AdCopilot to read their TikTok ad accounts, or wants to know why it
-cannot. The TikTok connector (the `tiktok` entry this plugin brings) is not the
-AdCopilot connector for Google. It has its own sign-in, its own front door and its own
+cannot. AdCopilot's TikTok connector (the `tiktok` entry this plugin brings, made and
+run by Atromx Intelligence, not by TikTok) is not the AdCopilot connector for Google. It has its own sign-in, its own front door and its own
 tools, and the customer's TikTok login is connected in AdCopilot, not in this AI client.
 
 ## Your first answer
@@ -20,7 +20,7 @@ repeat it in later answers.
 ## Start
 
 Call `tiktok_setup_status` first, before any other TikTok tool, with
-`source: "claude-plugin/adcopilot-tiktok-ads/0.2.4"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-tiktok-ads/0.2.5"`. Send `source` exactly as
 written. In a scheduled run (a Claude scheduled task or routine with nobody there to
 answer; this plugin schedules nothing, but one may exist) send
 `source: "claude-scheduled"` instead, read only, and change nothing. It reads
