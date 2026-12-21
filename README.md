@@ -21,7 +21,7 @@ The plugin is MIT licensed. The two AdCopilot connectors it brings are hosted se
 
 ## Sign in
 
-The plugin brings two connectors, and each has its own sign-in with your AdCopilot account. Sign in to `tiktok` first: it is the one for your TikTok ad accounts. Sign in to `adcopilot` too only if you also use Google Tag Manager or Google Analytics with this plugin.
+The plugin brings two connectors, and each has its own sign-in with your AdCopilot account. Sign in to `tiktok` first: it is AdCopilot's TikTok connector, for your TikTok ad accounts, made and run by Atromx Intelligence at mcp.adcopilot.cloud, not by TikTok. Sign in to `adcopilot` too only if you also use Google Tag Manager or Google Analytics with this plugin.
 
 **Claude on the web, Cowork and the desktop app.** Open the plugin's Connectors tab, connect `tiktok` and sign in. Connect `adcopilot` and sign in only if you also use Tag Manager or Analytics.
 
@@ -94,6 +94,8 @@ After you sign in, ask in your own words. For example:
 - A security problem: email support@adcopilot.cloud.
 
 ## Version
+
+**0.2.5 (2026-12-21)** Text only. The listing, this README, the `setup` command and the skills say who makes the `tiktok` connector: it is AdCopilot's own TikTok connector, made and run by Atromx Intelligence, not by TikTok. What the connectors do is unchanged.
 
 **0.2.4 (2026-12-18)** Text only. Sign in to `tiktok` first: this README, the `setup` command and the skills put the TikTok connector first, and the `adcopilot` sign-in only if you also use Tag Manager or Analytics. The Google skills say they need that sign-in, and the plan skill checks the TikTok connection (`tiktok_setup_status`) first. New TikTok ad accounts switch on by themselves, up to the room the plan leaves. The listing and the skills say that AdCopilot proposes each change first, except a pause or a resume, in place of the older approval wording. What the connectors do is unchanged.
 
